@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Auth System</h2>
+
+<input id="email" placeholder="Email"><br>
+<input id="password" type="password" placeholder="Password"><br>
+
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+
+<p id="user"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<script>
+const SUPABASE_URL = "https://ponzjrzvipeiwiahhind.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvbnpqcnp2aXBlaXdpYWhoaW5kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MzYyNTYsImV4cCI6MjA5MjAxMjI1Nn0.IpjL_cbqW_JWO-uJXeaHUJjZ2sK9UyMjYMztmI9ePhM";
+
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// REGISTER
+async function register() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const { error } = await supabaseClient.auth.signUp({ email, password });
+
+  if (error) alert(error.message);
+  else alert("Registered Successfully!");
+}
+
+// LOGIN
+async function login() {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+  if (error) alert(error.message);
+  else {
+    alert("Login Successful!");
+    document.getElementById("user").innerText = "Logged in: " + email;
+  }
+}
+
+// LOGOUT
+async function logout() {
+  await supabaseClient.auth.signOut();
+  alert("Logged out!");
+  document.getElementById("user").innerText = "";
+}
+</script>
+
+</body>
+</html>
